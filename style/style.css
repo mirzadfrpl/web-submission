@@ -1,0 +1,383 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e8e8e8 0%, #b0b0b0 100%);
+    color: #1a1a1a;
+}
+
+header {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 20px 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+}
+
+header h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    background: linear-gradient(135deg, #808080 0%, #606060 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin-top: 15px;
+    gap: 30px;
+}
+
+nav a {
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #808080 0%, #606060 100%);
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: #808080;
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 100%;
+}
+
+.container {
+    display: flex;
+    flex: 1;
+    max-width: 1200px;
+    margin: 40px auto;
+    gap: 30px;
+    padding: 0 20px;
+    width: 100%;
+}
+
+article {
+    flex: 3;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    padding: 40px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    animation: slideUp 0.8s ease-out;
+}
+
+article:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 50px rgba(31, 38, 135, 0.2);
+    backdrop-filter: blur(35px);
+    -webkit-backdrop-filter: blur(35px);
+}
+
+article h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #808080 0%, #606060 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+article p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 1.05em;
+}
+
+aside {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    padding: 30px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    text-align: center;
+    animation: slideUp 1s ease-out;
+}
+
+aside:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 50px rgba(31, 38, 135, 0.2);
+    backdrop-filter: blur(35px);
+    -webkit-backdrop-filter: blur(35px);
+}
+
+aside h3 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #808080;
+}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 20px;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    display: block;
+}
+
+.profile-img:hover {
+    transform: scale(1.1) rotate(0deg);
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 15px 50px rgba(31, 38, 135, 0.25);
+}
+
+.bio p {
+    margin-bottom: 12px;
+    font-size: 0.95em;
+    color: #333;
+    line-height: 1.6;
+}
+
+.bio p strong {
+    color: #808080;
+}
+
+#projects {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+#projects h2 {
+    font-size: 2em;
+    margin-bottom: 30px;
+    text-align: center;
+    background: linear-gradient(135deg, #808080 0%, #606060 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.projects-grid {
+    display: grid;
+    gap: 30px;
+}
+
+.project-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    padding: 30px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    animation: slideUp 0.8s ease-out;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 50px rgba(31, 38, 135, 0.2);
+}
+
+.project-card h3 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #808080;
+}
+
+.pdf-viewer {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.3), 0 8px 32px rgba(31, 38, 135, 0.15);
+    animation: liquidFlow 3s ease-in-out infinite;
+}
+
+.pdf-viewer iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 20px;
+}
+
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    transition: opacity 0.8s ease-out;
+}
+
+.splash-content {
+    text-align: center;
+}
+
+.splash-logo {
+    width: 50px;
+    height: auto;
+    margin-bottom: 20px;
+    border-radius: 100%; /* Make the image round */
+    animation: bounce 1s infinite; /* Add bounce animation */
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-15px);
+    }
+    60% {
+        transform: translateY(-7px);
+    }
+}
+.hero-section {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.5)), url('path/to/your/image.jpg') no-repeat center center/cover;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 25px;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    margin: 20px 0;
+}
+
+.hero-section h2 {
+    font-size: 3em;
+    color: #333;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.7);
+}
+
+.hero-section p {
+    font-size: 1.2em;
+    color: #555;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .pdf-viewer {
+        height: 400px;
+    }
+}
+
+@keyframes liquidFlow {
+    0%, 100% {
+        box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.3), 0 8px 32px rgba(31, 38, 135, 0.15);
+        transform: translateY(0px);
+    }
+    50% {
+        box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.4), 0 12px 40px rgba(31, 38, 135, 0.2);
+        transform: translateY(-3px);
+    }
+}
+
+footer {
+    background: rgba(44, 62, 80, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: #333;
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    margin-top: 40px;
+    box-shadow: 0 -8px 32px rgba(31, 38, 135, 0.1);
+}
+
+.fade-in {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8em;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .container {
+        flex-direction: column;
+        margin: 20px auto;
+        gap: 20px;
+    }
+    
+    article {
+        padding: 25px;
+    }
+    
+    article h2 {
+        font-size: 1.5em;
+    }
+}
